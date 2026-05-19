@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: olist
+    description: "Dados brutos do e-commerce Olist carregados via dbt seed"
+    schema: main
+    tables:
+      - name: raw_orders
+        description: "Pedidos realizados na plataforma"
+      - name: raw_customers
+        description: "Clientes cadastrados"
+      - name: raw_order_items
+        description: "Itens de cada pedido"
+      - name: raw_order_payments
+        description: "Pagamentos de cada pedido"
+      - name: raw_products
+        description: "Produtos cadastrados"
+        

@@ -1,0 +1,46 @@
+﻿version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Tabela fato de pedidos. Grain: 1 linha por pedido.
+      Contém métricas de entrega, pagamento e localização do cliente.
+
+    columns:
+      - name: order_id
+        description: Identificador único do pedido.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: FK para stg_customers.
+        tests:
+          - not_null
+
+      - name: order_status
+        description: Status atual do pedido normalizado em lowercase.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - delivered
+                  - shipped
+                  - canceled
+                  - unavailable
+                  - invoiced
+                  - processing
+                  - approved
+                  - created
+
+      - name: total_paid
+        description: Valor total pago no pedido somando todos os pagamentos.
+
+      - name: delivered_on_time
+        description: True se entregue até a data estimada, False caso contrário.
+
+      - name: purchase_month
+        description: Mês de compra truncado para o primeiro dia do mês.
+        tests:
+          - not_null
